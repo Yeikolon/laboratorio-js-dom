@@ -207,9 +207,10 @@ function eliminarEstudiante(){
         limpiarFormulario();
     }
 
+    mostrarMensaje(`${estudiantesRegistrados[indiceEliminar].nombre} eliminado correctamente`)
     agregarFilaTabla(estudiantesRegistrados);
     actualizarTotal();
-    mostrarMensaje(`${estudiantesRegistrados[indiceEliminar].nombre} eliminado correctamente`)
+    
 
     const modal = bootstrap.Modal.getInstance(document.getElementById("modalEliminar"));
     modal.hide();
@@ -256,6 +257,7 @@ function filtrarCarrera(){
     const filtro = document.getElementById("filtro").value;
 
     if(filtro === "Todas"){
+        agregarFilaTabla(estudiantesRegistrados);
         return;
     }
 
